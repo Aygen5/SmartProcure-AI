@@ -375,3 +375,18 @@ Kodun ne yaptığı, neden kullanıldığı, hangi alternatiflerin bulunduğu ve
 - **Neden gerekli?** İleride eklenecek PDF/OCR, LangGraph ve Ollama bağımlılıklarının başka projelerle sürüm çakışması yaşamasını önlemek ve CAP ile konuşacak ayrı AI servis sınırını kurmak için.
 - **Test sonucu:** `pytest` ile `ai-service/tests/test_health.py` (`GET /health`) → `PASS` (HTTP 200).
 - **Sonraki öğrenme adımı:** Faz 2'de SAP CDS ile entity, aspect, enum ve ilişkilerin modellenmesi.
+
+---
+
+## 18. Faz 2 Öğrenme Kayıtları (CDS Veri Modelleme ve HANA Hedefli Build)
+
+### Konu: SAP CDS (`common.cds`, `aspect`, `enum`, `Association`, `Composition`, `extend entity`)
+- **Ne öğrendim?** CDS (Core Data Services), veritabanı tablolarını tek tek ham SQL `CREATE TABLE` yazarak değil, insan tarafından okunabilir ve ilişkileri (`Association`, `Composition`) açık bir bildirim diliyle tanımlamamızı sağlar. `aspect` ortak alanları (`cuid`, `managed`, `CatalogItemBase`) tekrar yazmadan paylaşmaya, `enum` ise durum alanlarına (`Pending`, `Approved`, `Draft` vb.) yalnızca geçerli değerlerin atanmasına yarar. `extend entity` ise dosyalar arası döngüsel bağımlılık (`circular import`) kurmadan mevcut bir entity'ye yeni ilişki eklemeyi sağlar (`SupplierEvaluations` → `PurchaseOrders`).
+- **Neden gerekli?** 5 modüldeki 27 iş nesnesini (kimlik, katalog, tedarikçi/puanlama, PR→RFQ→Quote→PO zinciri, belge/onay/AI/audit) tek merkezî doğruluk kaynağı olarak tanımlamak için.
+- **Test sonucu:** `npx cds compile db/ --to json` → `PASS` (CSN derlemesi hatasız).
+
+### Konu: `cds build --production` ve HANA Hedefli Artifact Üretimi (`gen/db`)
+- **Ne öğrendim?** `cds build --production`, `.cdsrc.json` içinde `"db": { "kind": "hana" }` gördüğü için tüm `.cds` modellerini SAP HANA Cloud'un anlayacağı `.hdbtable`, `.hdbindex`, `.hdbview`, `.hdiconfig` ve `.hdinamespace` dosyalarına dönüştürür.
+- **Neden gerekli?** Yerel derleme ve statik doğrulama ile modellerin HANA Cloud'a uyumlu olduğunu görmek için; ancak bu işlem yerel bir veritabanı çalıştırmaz ve gerçek HANA'ya dağıtım (`deploy`) yerine geçmez.
+- **Test sonucu:** `npx cds build --production` → `PASS` (`gen/db` altında 64 dosya üretildi); gerçek HANA deploy ve CRUD testleri → `BLOCKED` (BTP/HANA erişimi bekliyor).
+- **Sonraki öğrenme adımı:** Faz 3'te SAP CAP servis katmanı, mock authentication, `xs-security.json`, yetkilendirme ve audit log altyapısının kurulması.
