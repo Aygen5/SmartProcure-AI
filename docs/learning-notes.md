@@ -360,3 +360,18 @@ Bir teknoloji yalnızca projede kullanıldığı için öğrenilmiş kabul edilm
 Kodun ne yaptığı, neden kullanıldığı, hangi alternatiflerin bulunduğu ve mimarideki sorumluluğu anlaşılmalıdır.
 
 Öğrenme ve geliştirme birlikte ilerlemelidir.
+
+---
+
+## 17. Faz 1 Öğrenme Kayıtları (Geliştirme Ortamı ve Proje İskeleti)
+
+### Konu: SAP CAP Başlangıç Yapısı (`package.json`, `.cdsrc.json`, `cds add hana`)
+- **Ne öğrendim?** `package.json` Node.js/CAP projesinin kimlik kartı ve bağımlılık listesidir; `.cdsrc.json` ise CAP çalışma zamanı ayarlarını (`db.kind = "hana"`) tutar. Klasör adında boşluk bulunduğunda (`SmartProcure AI`) `cds init .` isim doğrulamasından geçmez; bu nedenle `package.json` içinde `"name": "smartprocure-ai"` tanımlanıp `cds add hana` ile `@cap-js/hana` bağlanmıştır.
+- **Neden gerekli?** SQLite gibi geçici veritabanı eklemeden doğrudan SAP HANA Cloud hedefli gerçek CAP proje iskeletini kurmak için.
+- **Test sonucu:** `npm ls --depth=0` → `PASS` (`@sap/cds@10.2.3`, `@cap-js/hana@3.2.0`, `@sap/cds-dk@10.2.1`); SQLite bağımlılığı `package.json` içinde yoktur.
+
+### Konu: Python Sanal Ortamı (`venv`) ve FastAPI İskeleti
+- **Ne öğrendim?** `python -m venv ai-service/.venv` komutu, AI servisinin Python kütüphanelerini bilgisayarın genel Python kurulumundan izole eden ayrı bir klasör oluşturur. FastAPI ise Python'da hızlı, tip güvenli (`Pydantic`) REST API geliştirmek için kullanılır.
+- **Neden gerekli?** İleride eklenecek PDF/OCR, LangGraph ve Ollama bağımlılıklarının başka projelerle sürüm çakışması yaşamasını önlemek ve CAP ile konuşacak ayrı AI servis sınırını kurmak için.
+- **Test sonucu:** `pytest` ile `ai-service/tests/test_health.py` (`GET /health`) → `PASS` (HTTP 200).
+- **Sonraki öğrenme adımı:** Faz 2'de SAP CDS ile entity, aspect, enum ve ilişkilerin modellenmesi.
