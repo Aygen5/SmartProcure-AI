@@ -1,0 +1,362 @@
+# SmartProcure AI – Learning Notes
+
+## 1. Amaç
+
+Bu doküman, SmartProcure AI geliştirilirken öğrenilmesi gereken teknik konuların takip edilmesi amacıyla hazırlanmıştır.
+
+Öğrenme süreci yalnızca teorik bilgi edinmekten ibaret değildir. Her konu mümkün olduğunca projedeki ilgili modüle uygulanmalıdır.
+
+Öğrenme yaklaşımı:
+
+1. Konuyu öğren.
+2. Neden kullanıldığını anla.
+3. Projedeki yerini belirle.
+4. Küçük bir örnek uygula.
+5. Projeye kontrollü biçimde ekle.
+6. Test et.
+7. Öğrenme notlarını güncelle.
+
+## 2. SAP CAP and Node.js
+
+Öğrenilecek konular:
+
+- Node.js temelleri.
+- npm ve package.json.
+- SAP CAP mimarisi.
+- CAP proje yapısı.
+- CDS modelleme.
+- CAP service tanımları.
+- Service handlers.
+- CQL.
+- OData V4.
+- CRUD operasyonları.
+- Validation.
+- Error handling.
+- CAP authorization.
+- CAP test yaklaşımı.
+- HANA entegrasyonu.
+
+Uygulama hedefleri:
+
+- Gerçek CAP projesi oluşturmak.
+- CDS entity'leri tanımlamak.
+- OData servisleri geliştirmek.
+- İş kurallarını servis katmanında uygulamak.
+- HANA hedefli backend hazırlamak.
+
+## 3. CDS and Data Modeling
+
+Öğrenilecek konular:
+
+- Entity.
+- Type.
+- Association.
+- Composition.
+- Key.
+- Constraint.
+- Annotation.
+- Service projection.
+- Reuse edilmiş type tanımları.
+- Veri modelleme ilkeleri.
+
+Uygulama hedefleri:
+
+- Supplier, SupplierApplication ve SupplierEvaluation modelleri.
+- Categories, Products ve Services katalog modelleri.
+- PurchaseRequisition, RFQ, SupplierQuote ve PurchaseOrder modelleri.
+- Document, Approval, ApprovalHistory, Comment ve AuditLog modelleri.
+- AIAnalyses ve Notification modelleri.
+
+## 4. SAP HANA Cloud
+
+Öğrenilecek konular:
+
+- SAP HANA Cloud mimarisi.
+- HANA veri türleri.
+- SQL temelleri.
+- CDS ve HANA ilişkisi.
+- HDI Container.
+- HANA deployment.
+- CAP-HANA bağlantısı.
+- Transaction.
+- Veri bütünlüğü.
+- Index ve sorgu performansı.
+- HANA Vector Engine.
+
+Öğrenme sırası:
+
+1. HANA mimarisini öğren.
+2. CAP ile HANA ilişkisini anla.
+3. HANA hedefli CDS modelini hazırla.
+4. HDI Container mantığını öğren.
+5. Gerçek HANA bağlantısını kur.
+6. Veri işlemlerini test et.
+7. HANA Vector Engine özelliklerini öğren.
+8. RAG entegrasyonunu uygula.
+
+BTP Trial erişimi bulunmadığı dönemde teorik öğrenme ve erişim gerektirmeyen hazırlık yapılır. Gerçek bağlantı ve veri testleri HANA erişimi sağlandığında gerçekleştirilir.
+
+## 5. SAP BTP and Authentication
+
+Öğrenilecek konular:
+
+- SAP BTP genel mimarisi.
+- Global Account.
+- Subaccount.
+- Cloud Foundry.
+- Service Instance.
+- Service Binding.
+- XSUAA.
+- Role Template.
+- Role Collection.
+- JWT.
+- MTA.
+- Deployment.
+
+Uygulama hedefleri:
+
+- CAP authentication yapısını hazırlamak.
+- Yerel mock kullanıcıları tanımlamak.
+- XSUAA security descriptor hazırlamak.
+- BTP erişimi sağlandığında gerçek kimlik doğrulamayı uygulamak.
+
+## 6. SAP Fiori and SAPUI5
+
+Öğrenilecek konular:
+
+- SAP Fiori tasarım ilkeleri.
+- SAPUI5 proje yapısı.
+- XML View.
+- Controller.
+- Models.
+- Data Binding.
+- OData V4 Model.
+- Routing.
+- Form ve Table bileşenleri.
+- Fragment.
+- Validation.
+- Responsive tasarım.
+
+Uygulama hedefleri:
+
+- Supplier portalı (profil, başvuru, RFQ teklif verme, PO takibi).
+- Approver ve Procurement operasyon ekranları (PR, RFQ, teklif karşılaştırma, PO, onay kutusu).
+- Administrator paneli (katalog, kriter, kullanıcı, audit yönetimi).
+- AI analiz, fiyat farkı ve anomali inceleme ekranları.
+- Yönetici dashboard ve harcama/performans raporlama ekranları.
+
+## 7. Python and FastAPI
+
+Öğrenilecek konular:
+
+- Python temelleri.
+- Type hints.
+- Pydantic.
+- FastAPI.
+- REST API.
+- Request/Response.
+- Validation.
+- Async işlemler.
+- Exception handling.
+- Environment configuration.
+- API testing.
+
+Uygulama hedefleri:
+
+- AI servis yapısı.
+- PDF işleme endpoint'leri.
+- Analiz endpoint'leri.
+- CAP entegrasyonu için API sözleşmeleri.
+
+## 8. PDF Processing and OCR
+
+Öğrenilecek konular:
+
+- PDF yapısı.
+- Text extraction.
+- OCR.
+- Belge sınıflandırma.
+- Veri çıkarımı.
+- Alan doğrulama.
+- Belge kalitesi.
+- Çok dilli belge işleme.
+
+Uygulama hedefleri:
+
+- Tedarikçi PDF belgelerinden ve fiyat teklifi PDF'lerinden yapılandırılmış kalem/fiyat/teslimat bilgisi çıkarma.
+- Eksik alan tespiti.
+- Tutarsızlık ve fiyat anomalisi tespiti.
+- Çoklu teklif karşılaştırma verisi üretme.
+
+## 9. LLM and Ollama
+
+Öğrenilecek konular:
+
+- LLM temelleri.
+- Token.
+- Context window.
+- Prompt engineering.
+- Structured output.
+- Model seçimi.
+- Temperature ve diğer parametreler.
+- Local inference.
+- Model performans değerlendirmesi.
+- Prompt injection riskleri.
+
+Uygulama hedefleri:
+
+- Yerel model çalıştırma.
+- PDF analizinde model kullanımı.
+- Yapılandırılmış AI çıktıları.
+- Sonuç doğrulama.
+
+## 10. LangGraph
+
+Öğrenilecek konular:
+
+- Graph kavramı.
+- State.
+- Node.
+- Edge.
+- Conditional routing.
+- Checkpoint.
+- Workflow persistence.
+- Human-in-the-loop.
+- Error handling.
+- Multi-step AI workflows.
+
+Uygulama hedefleri:
+
+- Çok aşamalı PDF ve teklif analiz akışı.
+- Çoklu teklif karşılaştırma ve anomali tespit akışı.
+- Eksik bilgi ve tutarsızlık kontrolü.
+- Sonuç doğrulama.
+- İnsan incelemesine yönlendirme.
+
+## 11. n8n
+
+Öğrenilecek konular:
+
+- Workflow.
+- Trigger.
+- Webhook.
+- HTTP Request.
+- Data transformation.
+- Conditional logic.
+- Retry.
+- Error workflow.
+- Credentials.
+- Scheduling.
+
+Uygulama hedefleri:
+
+- Başvuru bildirimleri.
+- Hatırlatma.
+- Çeviri.
+- Durum değişikliği otomasyonu.
+- CAP API entegrasyonu.
+
+n8n doğrudan HANA'ya bağlanmamalıdır.
+
+## 12. RAG and Vector Search
+
+Öğrenilecek konular:
+
+- RAG mimarisi.
+- Document ingestion.
+- Chunking.
+- Embedding.
+- Vector search.
+- Similarity.
+- Retrieval.
+- Context construction.
+- Grounded generation.
+- Source citation.
+- Permission-aware retrieval.
+- Retrieval evaluation.
+
+Hedef teknoloji: SAP HANA Cloud Vector Engine.
+
+Uygulama hedefleri:
+
+- Kurumsal dokümanları hazırlama.
+- Embedding üretme.
+- HANA üzerinde vektör saklama.
+- Benzerlik araması.
+- Kaynak temelli yanıt üretme.
+- Kullanıcı yetkilerine göre retrieval.
+
+Gerçek HANA Vector Engine entegrasyonu HANA erişimi sağlandıktan sonra uygulanacaktır.
+
+## 13. Testing and Software Quality
+
+Öğrenilecek konular:
+
+- Unit testing.
+- Integration testing.
+- API testing.
+- Authorization testing.
+- Test data.
+- Mocking.
+- Error handling.
+- Regression testing.
+- Test coverage.
+- Security testing.
+
+Uygulama hedefleri:
+
+- CAP testleri.
+- Python testleri.
+- AI çıktı testleri.
+- Workflow testleri.
+- HANA entegrasyon testleri.
+- E2E testleri.
+
+## 14. Git and Development Workflow
+
+Öğrenilecek konular:
+
+- Git temelleri.
+- Branch.
+- Commit.
+- Merge.
+- Pull request.
+- .gitignore.
+- Environment files.
+- Code review.
+- GitHub repository yönetimi.
+
+Uygulama hedefleri:
+
+- Küçük ve anlamlı commit'ler.
+- Düzenli proje geçmişi.
+- Hassas dosyaların korunması.
+- Kod değişikliklerinin takip edilmesi.
+
+## 15. Öğrenme Notu Formatı
+
+Her önemli konu için aşağıdaki format kullanılabilir:
+
+### Konu
+
+### Ne öğrendim?
+
+### Neden gerekli?
+
+### SmartProcure AI içerisinde nerede kullanılıyor?
+
+### Küçük örnek
+
+### Uygulamada karşılaşılan sorunlar
+
+### Test sonucu
+
+### Sonraki öğrenme adımı
+
+## 16. Öğrenme İlkesi
+
+Bir teknoloji yalnızca projede kullanıldığı için öğrenilmiş kabul edilmemelidir.
+
+Kodun ne yaptığı, neden kullanıldığı, hangi alternatiflerin bulunduğu ve mimarideki sorumluluğu anlaşılmalıdır.
+
+Öğrenme ve geliştirme birlikte ilerlemelidir.
