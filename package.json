@@ -1,0 +1,19 @@
+{
+  "name": "smartprocure-ai",
+  "version": "0.1.0",
+  "description": "SmartProcure AI - AI-Powered Enterprise Procurement Management Platform (SAP CAP Backend)",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@cap-js/hana": "^3",
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^10"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "build": "cds build --production",
+    "compile": "cds compile db/ srv/"
+  }
+}
