@@ -1,0 +1,31 @@
+# Node.js / SAP CAP
+node_modules/
+gen/
+_out/
+mta_archives/
+*.mtar
+*.log
+npm-debug.log*
+
+# Environment & Secrets (NEVER commit secrets or BTP bindings)
+.env
+.env.local
+.env.*.local
+default-env.json
+default-services.json
+.cdsrc-private.json
+
+# Python / FastAPI
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
