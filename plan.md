@@ -189,7 +189,7 @@ Faz 0 (Dokümantasyon & Onay)
 
 ---
 
-### Faz 6 – Procurement Management Devamı: Supplier Quote & Purchase Order Süreçleri (Modül 2 – Bölüm 2)
+### [x] Faz 6 – Procurement Management Devamı: Supplier Quote & Purchase Order Süreçleri (Modül 2 – Bölüm 2) ✅ TAMAMLANDI
 
 - **Fazın Amacı:** Davetli tedarikçilerin fiyat teklifi vermesini (`SupplierQuoteService`), tekliflerin karşılaştırılmasını ve seçilen tekliften `PurchaseOrder` (`PurchaseOrderService`) oluşturulmasını sağlayarak `PR → RFQ → Quote → PO` zincirini tamamlamak.
 - **Yapılacak İşler:**

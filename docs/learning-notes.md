@@ -427,3 +427,16 @@ Kodun ne yaptığı, neden kullanıldığı, hangi alternatiflerin bulunduğu ve
 - **Neden gerekli?** Kurum içi talep/bütçe gizliliğini `Supplier` rolünden tamamen izole etmek ve aynı RFQ'ya davet edilen tedarikçilerin birbirlerinin davetini ya da rakip teklifini görmesini yapısal olarak engellemek için.
 - **Test sonucu:** `tests/unit/procurement-pr-rfq.test.js` → `6/6 PASS` (toplam `22/22 PASS`); `PurchaseRequisitionService` ve `RFQService` EDMX derlemesi + `cds build --production` → `PASS`; gerçek HANA kalıcı veri testleri → `BLOCKED`.
 - **Sonraki öğrenme adımı:** Faz 6'da `SupplierQuoteService` ve `PurchaseOrderService` geliştirilerek `PR → RFQ → Quote → PO` zincirinin tamamlanması.
+
+---
+
+## 22. Faz 6 Öğrenme Kayıtları (`SupplierQuote`, Teklif Karşılaştırma ve `PurchaseOrder`)
+
+### Konu: `SupplierQuoteService` İzolasyonu ve `RFQService` Teklif Karşılaştırması
+- **Ne öğrendim?** `SupplierQuoteService` yalnızca tedarikçilerin kendi tekliflerini yönettiği servistir (`supplier.user.externalSubjectId = $user`). Son teslim tarihi (`submissionDeadline`) geçmiş veya davetli olmayan RFQ'lara teklif verilmesi, aynı tedarikçinin mükerrer aktif teklif göndermesi engellenir. `RFQService` içindeki `compareQuotes` ise kurum içi `Approver` için tüm teklifleri tutar, teslimat süresi, tedarikçi skoru ve PR tahmini bütçe sapması (`budgetVariance`) bazında sıralar.
+- **Neden gerekli?** Tedarikçilerin rakip teklifleri görmesini yapısal olarak önlemek ve satın alma karar vericisine nesnel kıyaslama verisi sunmak için.
+
+### Konu: `PurchaseOrderService` ve `PR → RFQ → Quote → PO` Zincirinin Kapanışı
+- **Ne öğrendim?** `PurchaseOrder (PO)` yalnızca `Selected` statüsündeki onaylı tekliften ve `Approved` durumundaki tedarikçiden üretilir; `Draft → PendingApproval → Approved → Issued → PartiallyDelivered / Delivered → Completed` adımlarını izler. Tedarikçi yalnızca kendisine `Issued` edilmiş kendi PO'larını görebilir; aşırı teslimat (`received > ordered`) engellenir ve `Completed` olan PO'lar tedarikçi puanlamasıyla ilişkilendirilebilir.
+- **Test sonucu:** `tests/unit/quote-po.test.js` → `5/5 PASS` (toplam `27/27 PASS`); tüm servislerin EDMX derlemesi + `cds build --production` → `PASS`; gerçek HANA kalıcı veri testleri → `BLOCKED`.
+- **Sonraki öğrenme adımı:** Faz 7'de `SupplierApplication`, `PR`, `QuoteSelection` ve `PO` süreçlerini tek çatı altında yöneten merkezi `ApprovalService` geliştirilmesi.
