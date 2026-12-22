@@ -17,6 +17,7 @@ const {
   buildRFQItemsFromPRItems,
   sanitizeRFQForSupplier
 } = require('./lib/procurement-rules');
+const { buildQuoteComparison, assertValidQuoteTransition } = require('./lib/quote-po-rules');
 
 module.exports = class RFQService extends cds.ApplicationService {
   init() {
@@ -214,6 +215,61 @@ module.exports = class RFQService extends cds.ApplicationService {
       return SELECT.one.from(RFQs).where({ ID: rfqId });
     });
 
+    this.on('compareQuotes', async (req) => {
+      requireAuthenticatedUser(req);
+      const { rfqId } = req.data;
+      if (!rfqId) return throwBadRequest(req, 'rfqId is required.');
+
+      const rfq = await SELECT.one.from(RFQs).where({ ID: rfqId });
+      if (!rfq) return throwNotFound(req, `RFQ ${rfqId} was not found.`);
+
+      const pr = await SELECT.one.from('smartprocure.PurchaseRequisitions').where({ ID: rfq.purchaseRequisition_ID });
+      const quotes = await SELECT.from('smartprocure.SupplierQuotes').where({ rfq_ID: rfqId });
+
+      const supplierIds = [...new Set(quotes.map((q) => q.supplier_ID))];
+      const suppliers = supplierIds.length
+        ? await SELECT.from('smartprocure.Suppliers').where({ ID: { in: supplierIds } })
+        : [];
+      const suppliersById = new Map(suppliers.map((s) => [s.ID, s]));
+
+      return buildQuoteComparison(quotes, suppliersById, pr?.estimatedTotalAmount || 0);
+    });
+
+    this.on('proposeWinningQuote', async (req) => {
+      requireAuthenticatedUser(req);
+      const { rfqId, quoteId, reason } = req.data;
+      if (!rfqId || !quoteId) return throwBadRequest(req, 'rfqId and quoteId are required.');
+
+      const rfq = await SELECT.one.from(RFQs).where({ ID: rfqId });
+      if (!rfq) return throwNotFound(req, `RFQ ${rfqId} was not found.`);
+
+      const quote = await SELECT.one.from('smartprocure.SupplierQuotes').where({ ID: quoteId, rfq_ID: rfqId });
+      if (!quote) return throwNotFound(req, `Quote ${quoteId} was not found for RFQ ${rfqId}.`);
+
+      if (rfq.status !== 'UnderEvaluation') {
+        assertValidRFQTransition(rfq.status, 'UnderEvaluation', req);
+      }
+      if (quote.status !== 'UnderEvaluation') {
+        assertValidQuoteTransition(quote.status, 'UnderEvaluation', req);
+        await UPDATE('smartprocure.SupplierQuotes').set({ status: 'UnderEvaluation' }).where({ ID: quoteId });
+      }
+
+      await UPDATE(RFQs)
+        .set({ status: 'UnderEvaluation', awardedQuote_ID: quoteId })
+        .where({ ID: rfqId });
+
+      await recordAuditLog({
+        req,
+        action: 'RFQ_WINNING_QUOTE_PROPOSED',
+        entityType: 'RFQs',
+        entityId: rfqId,
+        newValues: { proposedQuoteId: quoteId, reason: reason || null }
+      });
+
+      return SELECT.one.from(RFQs).where({ ID: rfqId });
+    });
+
     return super.init();
   }
 };
+

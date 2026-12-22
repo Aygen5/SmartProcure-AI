@@ -66,4 +66,33 @@ service RFQService {
    */
   @requires: ['Approver', 'Administrator']
   action closeRFQ(rfqId : UUID) returns RFQs;
+
+  type QuoteComparisonRow {
+    quoteId               : UUID;
+    quoteNumber           : String;
+    supplierId            : UUID;
+    supplierName          : String;
+    supplierScore         : Decimal(5, 2);
+    totalQuotedAmount     : Decimal(15, 2);
+    currency              : String;
+    estimatedDeliveryDays : Integer;
+    paymentTerms          : String;
+    deliveryTerms         : String;
+    status                : String;
+    budgetVariance        : Decimal(15, 2);
+    budgetVariancePercent : Decimal(7, 2);
+  }
+
+  /**
+   * Compares submitted supplier quotes for an RFQ against PR estimated budget and supplier scores.
+   */
+  @requires: ['Approver', 'Administrator']
+  function compareQuotes(rfqId : UUID) returns array of QuoteComparisonRow;
+
+  /**
+   * Proposes a winning quote and moves the RFQ into UnderEvaluation for ApprovalService decision.
+   */
+  @requires: ['Approver', 'Administrator']
+  action proposeWinningQuote(rfqId : UUID, quoteId : UUID, reason : String) returns RFQs;
 }
+
