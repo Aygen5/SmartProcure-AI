@@ -403,3 +403,17 @@ Kodun ne yaptığı, neden kullanıldığı, hangi alternatiflerin bulunduğu ve
 ### Konu: `xs-security.json`, `AuditLogger`, `CorrelationID` ve Görev Ayrılığı (SoD)
 - **Ne öğrendim?** `cds add xsuaa`, servis CDS anotasyonlarındaki rolleri okuyup BTP XSUAA için `scopes` ve `role-templates` şablonunu (`xs-security.json`) üretir. `AuditLogger` hassas alanları (`password`, `token`, `secret`) `[REDACTED]` ile maskeleyerek `AuditLogs` kaydı hazırlar ve `CorrelationID` ile aynı isteğe ait tüm logları birbirine bağlar. Görev ayrılığı (SoD) ise bir kullanıcının kendi oluşturduğu talebi/siparişi onaylamasını engeller.
 - **Sonraki öğrenme adımı:** Faz 4'te `ProductCatalogService` ve `SupplierService` (profil, başvuru ve ağırlıklı puanlama) geliştirilmesi.
+
+---
+
+## 20. Faz 4 Öğrenme Kayıtları (Katalog Ana Verileri ve Supplier Management)
+
+### Konu: Katalog Ana Verileri (`Categories`, `Products`, `Services`) ve Döngü Engelleme
+- **Ne öğrendim?** Kurumsal yazılımlarda "ana veri" (*master data*), süreçlerden bağımsız olarak önceden tanımlanan ve tüm işlemlerde ortak referans alınan temel tanımlardır. Katalog ana verileri sayesinde bir satın alma talebinde (PR) her çalışan aynı kalemi kafasına göre yazmak yerine standart SKU/Hizmet Kodu ve referans fiyat üzerinden talep açar. Ayrıca kategori ağacında `A -> B -> C -> A` şeklinde sonsuz döngü oluşmaması için üst kategori kontrolü yapılır.
+- **Neden gerekli?** Harcama raporlarının kategori bazında doğru toplanabilmesi, tedarikçilerin uzmanlık alanlarına göre doğru RFQ'lara davet edilebilmesi ve negatif fiyatların engellenmesi için.
+- **Test sonucu:** `tests/unit/catalog.test.js` → `3/3 PASS` (döngü tespiti, negatif fiyat reddi, boş kod reddi), `ProductCatalogService` EDMX derlemesi → `PASS`.
+
+### Konu: `SupplierService`, Ağırlıklı Tedarikçi Puanlama ve İzolasyon
+- **Ne öğrendim?** İş kurallarını (kriter ağırlıklarının toplamının %100 olması, `0..maxScore` aralığı, ortalama genel puan, başvuru durum geçişleri) küçük saf JS yardımcı fonksiyonlarına (`srv/lib/supplier-scoring.js`) koymak hem kodu sade tutar hem de HANA bağlantısı olmadan birim test yapılmasını sağlar. `Supplier` kullanıcılarının `status` veya `overallScore` alanlarını doğrudan değiştirmesi servis handler'ında engellenir; yalnızca `submitApplication` aksiyonuyla kontrollü başvuru gönderilebilir.
+- **Test sonucu:** `tests/unit/supplier.test.js` → `5/5 PASS`, toplam `16/16 PASS`; `SupplierService` EDMX derlemesi → `PASS`; gerçek HANA kalıcı veri testleri → `BLOCKED`.
+- **Sonraki öğrenme adımı:** Faz 5'te `PurchaseRequisitionService` ve `RFQService` geliştirilmesi.
