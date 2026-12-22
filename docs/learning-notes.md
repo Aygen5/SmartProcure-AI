@@ -390,3 +390,16 @@ Kodun ne yaptığı, neden kullanıldığı, hangi alternatiflerin bulunduğu ve
 - **Neden gerekli?** Yerel derleme ve statik doğrulama ile modellerin HANA Cloud'a uyumlu olduğunu görmek için; ancak bu işlem yerel bir veritabanı çalıştırmaz ve gerçek HANA'ya dağıtım (`deploy`) yerine geçmez.
 - **Test sonucu:** `npx cds build --production` → `PASS` (`gen/db` altında 64 dosya üretildi); gerçek HANA deploy ve CRUD testleri → `BLOCKED` (BTP/HANA erişimi bekliyor).
 - **Sonraki öğrenme adımı:** Faz 3'te SAP CAP servis katmanı, mock authentication, `xs-security.json`, yetkilendirme ve audit log altyapısının kurulması.
+
+---
+
+## 19. Faz 3 Öğrenme Kayıtları (Yetkilendirme, Mock Auth → XSUAA Uyumu ve Audit Altyapısı)
+
+### Konu: `srv/` Katmanı, `@requires` / `@restrict` ve Mock Auth ile XSUAA'nın Aynı Kuralları Paylaşması
+- **Ne öğrendim?** `srv/` klasörü backend iş mantığını ve OData V4 servislerini tutar (`*.cds` servis sözleşmesini ve `@requires`/`@restrict` anotasyonlarını, `*.js` ise handler kodunu içerir). CAP, kimlik doğrulama sağlayıcısı ister yerel `[development]` mock kullanıcıları olsun ister üretimde gerçek SAP BTP XSUAA JWT token'ı olsun, hepsini aynı `req.user` nesnesine çevirir. Bu sayede `srv/lib/auth-helpers.js` ve CDS anotasyonları XSUAA'ya geçerken hiç değişmeden yeniden kullanılır.
+- **Neden gerekli?** Mock Auth bir ürün özelliği değil, BTP erişimi yokken geliştirme ve test yapmamızı sağlayan geçici test aracıdır; iki ayrı yetkilendirme sistemi yazarsak spagetti kod ve güvenlik açığı oluşur.
+- **Test sonucu:** `npm test` (`tests/unit/auth-and-audit.test.js`) → `8/8 PASS` (Sahiplik, Atama, SoD, Audit maskeleme ve `xs-security.json` doğrulaması); gerçek XSUAA token testi → `BLOCKED`.
+
+### Konu: `xs-security.json`, `AuditLogger`, `CorrelationID` ve Görev Ayrılığı (SoD)
+- **Ne öğrendim?** `cds add xsuaa`, servis CDS anotasyonlarındaki rolleri okuyup BTP XSUAA için `scopes` ve `role-templates` şablonunu (`xs-security.json`) üretir. `AuditLogger` hassas alanları (`password`, `token`, `secret`) `[REDACTED]` ile maskeleyerek `AuditLogs` kaydı hazırlar ve `CorrelationID` ile aynı isteğe ait tüm logları birbirine bağlar. Görev ayrılığı (SoD) ise bir kullanıcının kendi oluşturduğu talebi/siparişi onaylamasını engeller.
+- **Sonraki öğrenme adımı:** Faz 4'te `ProductCatalogService` ve `SupplierService` (profil, başvuru ve ağırlıklı puanlama) geliştirilmesi.

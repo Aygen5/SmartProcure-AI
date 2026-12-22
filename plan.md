@@ -118,7 +118,7 @@ Faz 0 (Dokümantasyon & Onay)
 
 ---
 
-### Faz 3 – Kimlik Doğrulama (Mock Auth + XSUAA Hazırlığı), Yetkilendirme ve Audit Altyapısı
+### [x] Faz 3 – Kimlik Doğrulama (Mock Auth + XSUAA Hazırlığı), Yetkilendirme ve Audit Altyapısı ✅ TAMAMLANDI
 
 - **Fazın Amacı:** Üç temel rol (`Supplier`, `Approver`, `Administrator`) için CAP servis katmanında yetkilendirme, kayıt sahipliği, görev ayrılığı (Segregation of Duties) ve değiştirilemez `AuditLogs` yazma altyapısını kurmak; üretim için `xs-security.json` şablonunu hazırlamak.
 - **Yapılacak İşler:**
