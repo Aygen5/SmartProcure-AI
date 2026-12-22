@@ -15,7 +15,8 @@
   "scripts": {
     "start": "cds-serve",
     "build": "cds build --production",
-    "compile": "cds compile db/ srv/"
+    "compile": "cds compile db/ srv/",
+    "test": "node --test tests/unit/*.test.js"
   },
   "cds": {
     "requires": {
