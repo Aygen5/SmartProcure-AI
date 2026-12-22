@@ -417,3 +417,13 @@ Kodun ne yaptığı, neden kullanıldığı, hangi alternatiflerin bulunduğu ve
 - **Ne öğrendim?** İş kurallarını (kriter ağırlıklarının toplamının %100 olması, `0..maxScore` aralığı, ortalama genel puan, başvuru durum geçişleri) küçük saf JS yardımcı fonksiyonlarına (`srv/lib/supplier-scoring.js`) koymak hem kodu sade tutar hem de HANA bağlantısı olmadan birim test yapılmasını sağlar. `Supplier` kullanıcılarının `status` veya `overallScore` alanlarını doğrudan değiştirmesi servis handler'ında engellenir; yalnızca `submitApplication` aksiyonuyla kontrollü başvuru gönderilebilir.
 - **Test sonucu:** `tests/unit/supplier.test.js` → `5/5 PASS`, toplam `16/16 PASS`; `SupplierService` EDMX derlemesi → `PASS`; gerçek HANA kalıcı veri testleri → `BLOCKED`.
 - **Sonraki öğrenme adımı:** Faz 5'te `PurchaseRequisitionService` ve `RFQService` geliştirilmesi.
+
+---
+
+## 21. Faz 5 Öğrenme Kayıtları (Purchase Requisition ve RFQ Süreçleri)
+
+### Konu: `PR` ve `RFQ` Kavramları ile Bağımsız İş Nesnesi Tasarımı
+- **Ne öğrendim?** `Purchase Requisition (PR)` şirket içi satın alma ihtiyacını ("10 adet laptop lazım, bütçe tahmini şu, teslimat tarihi bu") ifade eder; `Request for Quotation (RFQ)` ise onaylanmış bir PR için onaylı tedarikçilere gönderilen resmi fiyat teklifi toplama davetidir. İkisinin ayrı iş nesneleri ve bağımsız durum makinelerine sahip olması sayesinde bir PR onaylanmadan RFQ açılamaz ve `Pending`/`Rejected`/`Inactive` durumundaki bir tedarikçi teklife davet edilemez.
+- **Neden gerekli?** Kurum içi talep/bütçe gizliliğini `Supplier` rolünden tamamen izole etmek ve aynı RFQ'ya davet edilen tedarikçilerin birbirlerinin davetini ya da rakip teklifini görmesini yapısal olarak engellemek için.
+- **Test sonucu:** `tests/unit/procurement-pr-rfq.test.js` → `6/6 PASS` (toplam `22/22 PASS`); `PurchaseRequisitionService` ve `RFQService` EDMX derlemesi + `cds build --production` → `PASS`; gerçek HANA kalıcı veri testleri → `BLOCKED`.
+- **Sonraki öğrenme adımı:** Faz 6'da `SupplierQuoteService` ve `PurchaseOrderService` geliştirilerek `PR → RFQ → Quote → PO` zincirinin tamamlanması.

@@ -168,7 +168,7 @@ Faz 0 (Dokümantasyon & Onay)
 
 ---
 
-### Faz 5 – Procurement Management Çekirdeği: Purchase Requisition & RFQ Süreçleri (Modül 2 – Bölüm 1)
+### [x] Faz 5 – Procurement Management Çekirdeği: Purchase Requisition & RFQ Süreçleri (Modül 2 – Bölüm 1) ✅ TAMAMLANDI
 
 - **Fazın Amacı:** Satın alma talebi (`PurchaseRequisitions`) ve teklif isteme (`RFQs`, `RFQSuppliers`) servislerini ayrı iş nesneleri ve bağımsız durum makineleriyle geliştirmek.
 - **Yapılacak İşler:**
