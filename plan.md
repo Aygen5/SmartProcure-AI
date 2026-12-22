@@ -11,6 +11,8 @@ Plan aşağıdaki değiştirilemez proje kurallarına dayanır:
 - **Merkezî İş Katmanı:** SAP CAP (Node.js) + CDS + OData V4. Python, LangGraph ve n8n doğrudan HANA tablolarına bağlanmaz; yalnızca tanımlı CAP API'leri üzerinden iletişim kurar.
 - **İnsan Kararı İlkesi:** AI çıktıları (belge çıkarımı, teklif karşılaştırma, fiyat anomali tespiti, RAG önerileri) destekleyicidir; nihai tedarikçi seçimi, onay veya ret kararını yalnızca yetkili `Approver` verir.
 - **BTP / HANA Erişim Ayrımı:** Mevcut durumda SAP BTP Trial Cockpit erişimi (Global Account) bulunmamaktadır. HANA/BTP gerektirmeyen geliştirme ve statik/birim/mock doğrulamalar **Faz 1–14** arasında yürütülür; gerçek HANA Cloud, XSUAA, HANA Vector Engine ve BTP dağıtımı gerektiren işlemler **`BLOCKED`** statüsüyle son ana bölüm olan **BTP Trial Cockpit Erişimi Sağlandığında Yapılacaklar** kapsamına ayrılmıştır.
+- **Mock Auth ve XSUAA Geçiş İlkesi (ÇOK ÖNEMLİ):** Mock Auth bir ürün özelliği değildir; yalnızca BTP erişimimiz olmadığı dönemde geliştirmeye ve teste devam edebilmek için kullanılan kontrollü bir test yöntemidir. Mock Auth ile yazılan tüm yetkilendirme kuralları, gerçek XSUAA'ya geçerken **tek satır iş mantığı değiştirmeden** yeniden kullanılacak şekilde (`req.user`, `@requires`, `@restrict` üzerinden) tasarlanır; iki ayrı yetkilendirme sistemi asla yazılmaz.
+- **Sadelik ve Netlik İlkesi (TÜM FAZLAR İÇİN):** Karmaşık, aşırı soyutlanmış veya gereksiz kodlar yazılmaz. Her dosya ve fonksiyon sade, net, tek amaçlı ve kolay anlaşılır tutulur; spagetti kod kesinlikle oluşturulmaz.
 - **Durum Disiplini:** Bir fazın kodlanmış olması `COMPLETED` anlamına gelir; gerçek HANA/BTP ortamı gerektiren bileşenler gerçek ortamda çalıştırılıp doğrulanmadıkça `VERIFIED` olarak işaretlenmez.
 
 ---
