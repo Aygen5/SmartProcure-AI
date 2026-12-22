@@ -2,6 +2,33 @@
   "requires": {
     "db": {
       "kind": "hana"
+    },
+    "[development]": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "supplier1": {
+            "roles": ["Supplier"],
+            "password": "dev-only-supplier1"
+          },
+          "supplier2": {
+            "roles": ["Supplier"],
+            "password": "dev-only-supplier2"
+          },
+          "approver1": {
+            "roles": ["Approver"],
+            "password": "dev-only-approver1"
+          },
+          "approver2": {
+            "roles": ["Approver"],
+            "password": "dev-only-approver2"
+          },
+          "admin1": {
+            "roles": ["Administrator"],
+            "password": "dev-only-admin1"
+          }
+        }
+      }
     }
   },
   "build": {

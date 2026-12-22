@@ -1,0 +1,46 @@
+{
+  "xsappname": "smartprocure-ai",
+  "tenant-mode": "dedicated",
+  "description": "SmartProcure AI - BTP XSUAA Security Configuration",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Supplier",
+      "description": "Supplier portal access for own profile, applications, invited RFQs, quotes, and issued POs"
+    },
+    {
+      "name": "$XSAPPNAME.Approver",
+      "description": "Approver access for reviewing and deciding assigned applications, PRs, quotes, POs, and supplier evaluations"
+    },
+    {
+      "name": "$XSAPPNAME.Administrator",
+      "description": "Administrator access for user/role administration, catalog, evaluation criteria, and audit monitoring"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Supplier",
+      "description": "Supplier role template",
+      "scope-references": [
+        "$XSAPPNAME.Supplier"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Approver",
+      "description": "Approver role template",
+      "scope-references": [
+        "$XSAPPNAME.Approver"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Administrator",
+      "description": "Administrator role template",
+      "scope-references": [
+        "$XSAPPNAME.Administrator"
+      ],
+      "attribute-references": []
+    }
+  ]
+}
