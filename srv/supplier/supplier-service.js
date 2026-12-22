@@ -4,16 +4,16 @@
  */
 
 const cds = require('@sap/cds');
-const { requireAuthenticatedUser, hasRole, APP_ROLES, assertSupplierOwnership } = require('./lib/auth-helpers');
-const { recordAuditLog } = require('./lib/audit-logger');
-const { throwBadRequest, throwForbidden, throwNotFound } = require('./lib/errors');
+const { requireAuthenticatedUser, hasRole, APP_ROLES, assertSupplierOwnership } = require('../lib/auth-helpers');
+const { recordAuditLog } = require('../lib/audit-logger');
+const { throwBadRequest, throwForbidden, throwNotFound } = require('../lib/errors');
 const {
   assertCriteriaWeightsTotal100,
   calculateWeightedEvaluationScore,
   calculateOverallSupplierScore,
   assertValidApplicationTransition,
   assertValidSupplierStatusTransition
-} = require('./lib/supplier-scoring');
+} = require('../lib/supplier-scoring');
 
 module.exports = class SupplierService extends cds.ApplicationService {
   init() {

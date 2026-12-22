@@ -1,4 +1,4 @@
-using { smartprocure as db } from '../db';
+using { smartprocure as db } from '../../db';
 
 /**
  * Purchase Order (PO) lifecycle service.
@@ -70,3 +70,4 @@ service PurchaseOrderService {
   @requires: ['Approver', 'Administrator']
   action completePO(purchaseOrderId : UUID) returns PurchaseOrders;
 }
+

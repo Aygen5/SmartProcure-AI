@@ -1,4 +1,4 @@
-using { smartprocure as db } from '../db';
+using { smartprocure as db } from '../../db';
 
 /**
  * User profile and role administration service.

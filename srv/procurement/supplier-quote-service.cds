@@ -1,4 +1,4 @@
-using { smartprocure as db } from '../db';
+using { smartprocure as db } from '../../db';
 
 /**
  * Supplier quotation submission service.
@@ -32,3 +32,4 @@ service SupplierQuoteService {
   @requires: ['Supplier', 'Administrator']
   action withdrawQuote(quoteId : UUID, reason : String) returns SupplierQuotes;
 }
+

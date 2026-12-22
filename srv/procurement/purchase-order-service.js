@@ -5,16 +5,16 @@
 
 const { randomUUID } = require('crypto');
 const cds = require('@sap/cds');
-const { requireAuthenticatedUser } = require('./lib/auth-helpers');
-const { recordAuditLog } = require('./lib/audit-logger');
-const { throwBadRequest, throwForbidden, throwNotFound } = require('./lib/errors');
-const { assertFutureOrPresentDate } = require('./lib/procurement-rules');
+const { requireAuthenticatedUser } = require('../lib/auth-helpers');
+const { recordAuditLog } = require('../lib/audit-logger');
+const { throwBadRequest, throwForbidden, throwNotFound } = require('../lib/errors');
+const { assertFutureOrPresentDate } = require('../lib/procurement-rules');
 const {
   assertValidPOTransition,
   assertQuoteReadyForPO,
   buildPOItemsFromQuoteItems,
   applyDeliveryUpdate
-} = require('./lib/quote-po-rules');
+} = require('../lib/quote-po-rules');
 
 module.exports = class PurchaseOrderService extends cds.ApplicationService {
   init() {
@@ -203,3 +203,4 @@ module.exports = class PurchaseOrderService extends cds.ApplicationService {
     return super.init();
   }
 };
+

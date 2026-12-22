@@ -4,14 +4,14 @@
  */
 
 const cds = require('@sap/cds');
-const { requireAuthenticatedUser, assertSupplierOwnership } = require('./lib/auth-helpers');
-const { recordAuditLog } = require('./lib/audit-logger');
-const { throwBadRequest, throwForbidden, throwNotFound } = require('./lib/errors');
+const { requireAuthenticatedUser, assertSupplierOwnership } = require('../lib/auth-helpers');
+const { recordAuditLog } = require('../lib/audit-logger');
+const { throwBadRequest, throwForbidden, throwNotFound } = require('../lib/errors');
 const {
   assertValidQuoteTransition,
   assertQuoteEligibleForSubmission,
   calculateQuoteTotals
-} = require('./lib/quote-po-rules');
+} = require('../lib/quote-po-rules');
 
 module.exports = class SupplierQuoteService extends cds.ApplicationService {
   init() {
@@ -151,3 +151,4 @@ module.exports = class SupplierQuoteService extends cds.ApplicationService {
     return super.init();
   }
 };
+

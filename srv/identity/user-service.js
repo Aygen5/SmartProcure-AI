@@ -4,9 +4,9 @@
  */
 
 const cds = require('@sap/cds');
-const { requireAuthenticatedUser, getUserRoles } = require('./lib/auth-helpers');
-const { getOrCreateCorrelationId, recordAuditLog } = require('./lib/audit-logger');
-const { throwBadRequest, throwNotFound } = require('./lib/errors');
+const { requireAuthenticatedUser, getUserRoles } = require('../lib/auth-helpers');
+const { getOrCreateCorrelationId, recordAuditLog } = require('../lib/audit-logger');
+const { throwBadRequest, throwNotFound } = require('../lib/errors');
 
 module.exports = class UserService extends cds.ApplicationService {
   init() {

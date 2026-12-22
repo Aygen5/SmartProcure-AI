@@ -4,14 +4,14 @@
  */
 
 const cds = require('@sap/cds');
-const { requireAuthenticatedUser } = require('./lib/auth-helpers');
-const { recordAuditLog } = require('./lib/audit-logger');
-const { throwBadRequest, throwForbidden, throwNotFound } = require('./lib/errors');
+const { requireAuthenticatedUser } = require('../lib/auth-helpers');
+const { recordAuditLog } = require('../lib/audit-logger');
+const { throwBadRequest, throwForbidden, throwNotFound } = require('../lib/errors');
 const {
   assertValidPRTransition,
   calculateRequisitionTotals,
   assertFutureOrPresentDate
-} = require('./lib/procurement-rules');
+} = require('../lib/procurement-rules');
 
 const EDITABLE_PR_STATUSES = new Set(['Draft', 'AdditionalInformationRequired']);
 

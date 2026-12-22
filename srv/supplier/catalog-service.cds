@@ -1,4 +1,4 @@
-using { smartprocure as db } from '../db';
+using { smartprocure as db } from '../../db';
 
 /**
  * Master data catalog service for Categories, Products, and Services.

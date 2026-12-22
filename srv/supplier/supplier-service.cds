@@ -1,4 +1,4 @@
-using { smartprocure as db } from '../db';
+using { smartprocure as db } from '../../db';
 
 /**
  * Supplier lifecycle, onboarding application, and performance evaluation service.

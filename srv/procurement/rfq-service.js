@@ -5,9 +5,9 @@
 
 const { randomUUID } = require('crypto');
 const cds = require('@sap/cds');
-const { requireAuthenticatedUser, hasRole, APP_ROLES } = require('./lib/auth-helpers');
-const { recordAuditLog } = require('./lib/audit-logger');
-const { throwBadRequest, throwForbidden, throwNotFound } = require('./lib/errors');
+const { requireAuthenticatedUser, hasRole, APP_ROLES } = require('../lib/auth-helpers');
+const { recordAuditLog } = require('../lib/audit-logger');
+const { throwBadRequest, throwForbidden, throwNotFound } = require('../lib/errors');
 const {
   assertValidPRTransition,
   assertValidRFQTransition,
@@ -16,8 +16,8 @@ const {
   assertSupplierEligibleForRFQ,
   buildRFQItemsFromPRItems,
   sanitizeRFQForSupplier
-} = require('./lib/procurement-rules');
-const { buildQuoteComparison, assertValidQuoteTransition } = require('./lib/quote-po-rules');
+} = require('../lib/procurement-rules');
+const { buildQuoteComparison, assertValidQuoteTransition } = require('../lib/quote-po-rules');
 
 module.exports = class RFQService extends cds.ApplicationService {
   init() {

@@ -4,13 +4,13 @@
  */
 
 const cds = require('@sap/cds');
-const { requireAuthenticatedUser } = require('./lib/auth-helpers');
-const { recordAuditLog } = require('./lib/audit-logger');
+const { requireAuthenticatedUser } = require('../lib/auth-helpers');
+const { recordAuditLog } = require('../lib/audit-logger');
 const {
   assertNoCategoryCycle,
   assertNonNegativeAmount,
   assertRequiredCode
-} = require('./lib/catalog-validators');
+} = require('../lib/catalog-validators');
 
 module.exports = class ProductCatalogService extends cds.ApplicationService {
   init() {
